@@ -36,6 +36,12 @@
     {
       "matchDepNames": ["rysk-tanaka/workflows"],
       "enabled": false
+    },
+    {
+      "matchManagers": ["mise"],
+      "matchDepNames": ["terraform"],
+      "enabled": false,
+      "description": "HCSEC-2026-64: HashiCorp CI compromise (2026-12-05) reportedly exposed release signing keys, and HashiCorp advises pausing automatic upgrades. Disable Terraform updates until HashiCorp confirms key rotation is complete; remove this rule to resume."
     }
   ],
   "customDatasources": {
