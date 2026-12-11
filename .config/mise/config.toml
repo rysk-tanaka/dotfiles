@@ -65,7 +65,7 @@ zoxide = "0.10.0"
 "npm:@github/copilot" = "1.0.118"
 "npm:markdownlint-cli2" = "0.24.2"
 "npm:md-mermaid-lint" = "1.0.1"
-"npm:opencommit" = "3.3.12"
+"npm:opencommit" = "4.0.0"
 "npm:pyright" = "1.1.414"
 
 [env]
