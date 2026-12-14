@@ -1,6 +1,12 @@
 # enable comment on command line mode
 setopt interactivecomments
 
+# history: /etc/zshrc keeps only 1000 entries without timestamps; keep a year or more with
+# start times so tool usage can be audited (~2 MB on disk, ~8 MB extra memory per shell)
+setopt EXTENDED_HISTORY
+HISTSIZE=50000
+SAVEHIST=50000
+
 # zsh-syntax-highlighting
 autoload -Uz colors && colors
 
