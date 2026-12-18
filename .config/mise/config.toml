@@ -2,14 +2,14 @@
 # Standard tools
 1password-cli = "2.43.0"
 actionlint = "1.7.12"
-aws-sam-cli = "1.174.1"
-awscli = "2.43.4"                         # requires rosetta 2
+aws-sam-cli = "1.175.0"
+awscli = "2.44.1"                         # requires rosetta 2
 bat = "0.27.0"
 bun = "1.4.5"
 delta = "0.23.0"
 duckdb = "2.0.1"
 eza = "0.23.4"
-fzf = "0.75.0"                             # required for zoxide interactive (cdi)
+fzf = "0.76.0"                             # required for zoxide interactive (cdi)
 gitu = "0.44.0"
 go = "1.27.5"
 jq = "1.8.2"
@@ -23,20 +23,20 @@ rust = "1.100.1"
 shellcheck = "0.12.0"
 starship = "1.28.0"
 terraform = "1.17.2"
-uv = "0.13.13"
+uv = "0.13.15"
 yarn = "4.19.0"
 zoxide = "0.11.0"
 
 # aqua: tools
 "aqua:99designs/aws-vault" = "7.2.0"       # mise registry maps to incorrect aqua:ByteNess/aws-vault
-"aqua:anthropics/claude-code" = "2.1.346"
-"aqua:cli/cli" = "2.106.1"                  # gh: bare registry entry not tracked by Renovate
+"aqua:anthropics/claude-code" = "2.1.347"
+"aqua:cli/cli" = "2.107.0"                  # gh: bare registry entry not tracked by Renovate
 "aqua:ducaale/xh" = "0.26.3"
-"aqua:google-antigravity/antigravity-cli" = "1.5.26"
+"aqua:google-antigravity/antigravity-cli" = "1.5.31"
 "aqua:google/osv-scanner" = "2.7.1"
 "aqua:j178/prek" = "0.6.1"
-"aqua:modem-dev/hunk" = "0.25.0"
-"aqua:pnpm/pnpm" = "12.28.0"                 # npm backend (bun) skips pnpm's postinstall, leaving a shebang-less shim that macOS posix_spawn rejects
+"aqua:modem-dev/hunk" = "0.26.0"
+"aqua:pnpm/pnpm" = "12.29.0"                 # npm backend (bun) skips pnpm's postinstall, leaving a shebang-less shim that macOS posix_spawn rejects
 "aqua:suzuki-shunsuke/ghalint" = "1.6.0"
 "aqua:suzuki-shunsuke/pinact" = "5.0.2"
 "aqua:sxyazi/yazi" = "26.9.1"
@@ -44,7 +44,7 @@ zoxide = "0.11.0"
 
 # cargo: tools
 "cargo:cargo-clean-all" = "0.6.6"
-"cargo:treemd" = "0.12.0"
+"cargo:treemd" = "0.13.0"
 
 # github: tools
 "github:rysk-tanaka/csvr" = "0.3.0"
@@ -52,17 +52,17 @@ zoxide = "0.11.0"
 # so gate with os to keep `mise install` working on Intel macOS / Linux clones
 "github:rysk-tanaka/rintel" = { version = "0.3.0", os = ["macos/arm64"] }
 # global wakatime-cli stops claude-code-wakatime's unauthenticated GitHub API version polling
-"github:wakatime/wakatime-cli" = "2.28.4"
+"github:wakatime/wakatime-cli" = "2.28.5"
 
 # npm: tools
-"npm:aws-cdk" = "2.1149.0"
+"npm:aws-cdk" = "2.1150.0"
 "npm:cc-sdd" = "3.1.0"
 "npm:ccmanager" = "4.4.11"
 "npm:ccusage" = "20.1.2"                     # 18.0.6 has runtime: protocol dep (incompatible with npm/bun global install)
 "npm:@ccusage/codex" = "19.0.0"              # 18.0.6 has runtime: protocol dep (incompatible with npm/bun global install)
-"npm:claude-code-templates" = "1.33.1"
+"npm:claude-code-templates" = "1.34.3"
 "npm:@devcontainers/cli" = "0.92.0"
-"npm:@github/copilot" = "1.0.123"
+"npm:@github/copilot" = "1.0.127"
 "npm:markdownlint-cli2" = "0.24.2"
 "npm:md-mermaid-lint" = "1.0.1"
 "npm:pyright" = "1.1.414"
