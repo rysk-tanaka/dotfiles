@@ -4,6 +4,9 @@ setopt interactivecomments
 # history: /etc/zshrc keeps only 1000 entries without timestamps; keep a year or more with
 # start times so tool usage can be audited (~2 MB on disk, ~8 MB extra memory per shell)
 setopt EXTENDED_HISTORY
+# Write each command as it starts; by default zsh saves only on exit, so long-lived tmux shells
+# would stay out of the file and lose their history on a crash
+setopt INC_APPEND_HISTORY
 HISTSIZE=50000
 SAVEHIST=50000
 
