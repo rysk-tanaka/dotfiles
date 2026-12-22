@@ -50,7 +50,7 @@ DevPod は各ワークスペースの SSH エントリを `~/.ssh/config` に自
 
 2. Zed で `Cmd+Shift+P` → **"projects: open remote"** を選択
 
-3. 対象の devcontainer ホスト（例: `unaas-database.devpod`）を選択
+3. 対象の devcontainer ホスト（例: `my-project.devpod`）を選択
 
 4. ワークスペースディレクトリ `/workspace` を入力
 
