@@ -44,9 +44,11 @@ zoxide = "0.11.0"
 
 # cargo: tools
 "cargo:cargo-clean-all" = "0.6.6"
-"cargo:treemd" = "0.13.0"
 
 # github: tools
+# cargo:treemd always builds from source: cargo-binstall rejects the release archive because the
+# binary inside is named treemd-<target>, so fetch the release directly and rename it
+"github:epistates/treemd" = { version = "0.13.0", rename_exe = "treemd" }
 "github:rysk-tanaka/csvr" = "0.3.0"
 # Apple Intelligence backend for auto-commit/suggest-branch; release ships arm64 macOS only,
 # so gate with os to keep `mise install` working on Intel macOS / Linux clones
