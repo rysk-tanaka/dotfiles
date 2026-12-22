@@ -9,6 +9,8 @@ Claude Codeの設定ファイルは現在、他の設定ファイルとは異な
 - カスタムコマンド: `~/.claude/commands/` （シンボリックリンクで管理）
 - カスタムスキル: `~/.claude/skills/` （シンボリックリンクで管理）
 
+2つ目のアカウントを使う場合の設定ディレクトリの分け方は、[README](../README.md) の「Claude Code の2つ目のアカウント」を参照してください。
+
 ## カスタムコマンド
 
 以下のカスタムコマンドが利用可能です。
@@ -24,7 +26,7 @@ Claude Codeの設定ファイルは現在、他の設定ファイルとは異な
 環境依存の自作 skill のみ dotfiles 内で実体ディレクトリとして管理します。
 
 スキルの追加・更新時は `.claude/skills/catalog.json` も合わせて更新してください。
-シェルスクリプトを含むスキルは `.claude/settings.json` の `permissions.allow` にも実行パターンの追加が必要です（例: `Bash(bash /Users/rysk/.claude/skills/<name>/<script>:*)`）。
+シェルスクリプトを含むスキルは `.claude/settings.json` の `permissions.allow` にも実行パターンの追加が必要です（例: `Bash(bash /Users/rysk/.claude/skills/<name>/<script>:*)`）。2つ目のアカウントでも許可が効くよう、同じパターンを `/Users/rysk/.claude-sub/skills/` のパスでも登録します。
 
 ### 公開可能なスキル（rysk-tanaka/skills 経由の symlink）
 

@@ -218,6 +218,7 @@ MacOS用の初期セットアップを行います。
     ln -sf ~/Repositories/rysk/dotfiles/.claude/CLAUDE.md ~/.claude/CLAUDE.md
     ln -sf ~/Repositories/rysk/dotfiles/.claude/commands ~/.claude/commands
     ln -sf ~/Repositories/rysk/dotfiles/.claude/rules ~/.claude/rules
+    ln -sf ~/Repositories/rysk/dotfiles/.claude/scripts ~/.claude/scripts
     ln -sf ~/Repositories/rysk/dotfiles/.claude/skills ~/.claude/skills
     ln -sf ~/Repositories/rysk/dotfiles/.config/ccmanager/config.json ~/.config/ccmanager/config.json
     ln -sf ~/Repositories/rysk/dotfiles/.config/cmux/cmux.json ~/.config/cmux/cmux.json
@@ -507,6 +508,35 @@ MacOS用の初期セットアップを行います。
     [env]
     LM_API_TOKEN_COMMAND = "cat ~/.config/lm-studio/token"
     ```
+
+9. Claude Code の2つ目のアカウント（任意）
+
+    `CLAUDE_CONFIG_DIR` で設定ディレクトリを分け、起動コマンドでアカウントを使い分けます。ログイン情報はディレクトリごとに保存されるため、切り替えのたびにログインし直す必要はありません。
+
+    共通の設定をリンクします。
+
+    ```bash
+    mkdir -p ~/.claude-sub
+    for f in settings.json CLAUDE.md commands rules scripts skills; do
+      ln -sfn ~/Repositories/rysk/dotfiles/.claude/"$f" ~/.claude-sub/"$f"
+    done
+    ```
+
+    git 管理外の `~/.config/mise/config.local.toml` にエイリアスを追記します。
+
+    ```toml
+    [shell_alias]
+    claude-sub = 'CLAUDE_CONFIG_DIR="$HOME/.claude-sub" claude'
+    ```
+
+    新しいシェルで `claude-sub` を起動してログインします。使用中のアカウントはステータスラインの先頭に `[personal]` または `[sub]` と表示されます。
+
+    注意
+
+    - mise の `[env]` には `CLAUDE_CONFIG_DIR` を設定しないでください。shim 経由の起動でエイリアスの指定が上書きされます
+    - エイリアスは対話シェルでのみ有効です。mise タスクでは `CLAUDE_CONFIG_DIR="$HOME/.claude-sub" mise run auto-commit` のように指定します
+    - セッション履歴、プラグイン、ユーザースコープの MCP サーバーはアカウントごとに分かれます
+    - スキルのスクリプトを `.claude/settings.json` の `permissions.allow` に追加するときは、`/Users/rysk/.claude/skills/` と `/Users/rysk/.claude-sub/skills/` の両方を登録します
 
 ### プロジェクト用セットアップ
 

@@ -57,7 +57,7 @@ Located in `.claude/skills/`. `~/.claude/skills` はこのディレクトリへ�
 
 shell script を含む skill の権限管理は `.claude/settings.json` `permissions.allow` の絶対パスエントリが actual gate (実体)。SKILL.md `allowed-tools` は claude-code#14956 のバグで Bash permission を granular に grant せず、現状は intent 表明 + ドキュメントの役割。書き分けは以下。
 
-- `.claude/settings.json` `permissions.allow` → colon format で絶対パス: `Bash(bash /Users/rysk/.claude/skills/<name>/<script>:*)`
+- `.claude/settings.json` `permissions.allow` → colon format で絶対パス: `Bash(bash /Users/rysk/.claude/skills/<name>/<script>:*)`。2つ目のアカウント (`~/.claude-sub`、README の「Claude Code の2つ目のアカウント」) でも許可が効くよう、同じエントリを `/Users/rysk/.claude-sub/skills/` のパスでも登録する
 - SKILL.md `allowed-tools` → space-delimited string で広い command 名 pattern: `Bash(bash *) BashOutput` (`${CLAUDE_SKILL_DIR}` は body のみで pre-render され frontmatter では literal 比較になるため、path 付き pattern にしても意味がない)
 
 settings.json での `~` 展開も効かないため絶対パスが必須。`Read` permissions では `//` prefix が正しい format (例: `Read(//Users/rysk/.cache/**)`)、typo ではない。

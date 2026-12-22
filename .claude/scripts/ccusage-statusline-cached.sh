@@ -24,6 +24,13 @@ lock_stale_seconds=30
 # stdin can only be read once; keep it to forward to ccusage later
 input="$(cat)"
 
+# Label the account so sessions of different accounts are not mixed up:
+# an unset CLAUDE_CONFIG_DIR shows "personal", */.claude-<name> shows <name>,
+# and any other value is shown as is
+account="${CLAUDE_CONFIG_DIR:-}"
+account="${account##*/.claude-}"
+printf '[%s] ' "${account:-personal}"
+
 # Pure-bash extraction: jq also resolves through a mise shim, so calling it
 # on the fast path would reintroduce the per-refresh spawn cost this cache
 # exists to avoid

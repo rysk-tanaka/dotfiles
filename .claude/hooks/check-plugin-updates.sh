@@ -9,7 +9,8 @@
 # Skips non-git marketplaces (e.g. claude-plugins-official uses a GCS snapshot).
 set -euo pipefail
 
-MARKETPLACES_DIR="${HOME}/.claude/plugins/marketplaces"
+# Plugins are installed per config directory, so follow the running account
+MARKETPLACES_DIR="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}/plugins/marketplaces"
 [[ -d "$MARKETPLACES_DIR" ]] || exit 0
 
 behind_lines=()
@@ -37,4 +38,10 @@ printf '[plugin-update] Outdated plugin marketplaces detected:\n'
 for line in "${behind_lines[@]}"; do
     printf '%s\n' "$line"
 done
-printf '  Run: mise run upgrade-plugins\n'
+# Name the config dir in the hint: a bare `mise run upgrade-plugins` from
+# another shell would update the default account, not the one checked here
+if [[ -n "${CLAUDE_CONFIG_DIR:-}" ]]; then
+    printf '  Run: CLAUDE_CONFIG_DIR="%s" mise run upgrade-plugins\n' "$CLAUDE_CONFIG_DIR"
+else
+    printf '  Run: mise run upgrade-plugins\n'
+fi
