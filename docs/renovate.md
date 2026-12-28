@@ -6,7 +6,7 @@
 
 [Mend Renovate](https://github.com/apps/renovate) をGitHub Appとしてインストールして運用しています。
 
-- スケジュール: 毎週土曜の午前9時（JST）まで
+- スケジュール: 毎週土曜の終日（JST）
 - Dependency Dashboard: リポジトリの issue として作成され、検出された更新の一覧と状態を確認できる
 - PRには `dependencies` ラベルが自動付与される
 
@@ -21,7 +21,7 @@
   "enabledManagers": ["github-actions", "mise", "pre-commit", "custom.regex"],
   "labels": ["dependencies"],
   "timezone": "Asia/Tokyo",
-  "schedule": ["before 9am on saturday"],
+  "schedule": ["on saturday"],
   "minimumReleaseAge": "3 days",
   "packageRules": [
     {
