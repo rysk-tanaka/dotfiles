@@ -1,46 +1,46 @@
 [tools]
 # Standard tools
-1password-cli = "2.43.0"
+1password-cli = "2.44.0"
 actionlint = "1.7.12"
-aws-sam-cli = "1.175.0"
-awscli = "2.44.1"                         # requires rosetta 2
+aws-sam-cli = "1.176.0"
+awscli = "2.44.10"                         # requires rosetta 2
 bat = "0.27.0"
-bun = "1.4.5"
-delta = "0.23.0"
+bun = "1.5.0"
+delta = "0.26.1"
 duckdb = "2.0.1"
 eza = "0.23.4"
-fzf = "0.76.0"                             # required for zoxide interactive (cdi)
+fzf = "0.77.0"                             # required for zoxide interactive (cdi)
 gitu = "0.44.0"
 go = "1.27.5"
 jq = "1.8.2"
 jujutsu = "0.48.0"
 node = "lts"
-pandoc = "3.14"
+pandoc = "3.15"
 pre-commit = "4.7.0"
 python = "3.12.16"
 ripgrep = "15.2.0"
-rust = "1.100.1"
+rust = "1.101.0"
 shellcheck = "0.12.0"
 starship = "1.28.1"
 terraform = "1.17.2"
-uv = "0.13.15"
+uv = "0.14.0"
 yarn = "4.19.0"
 zoxide = "0.11.0"
 
 # aqua: tools
 "aqua:99designs/aws-vault" = "7.2.0"       # mise registry maps to incorrect aqua:ByteNess/aws-vault
-"aqua:anthropics/claude-code" = "2.1.354"
-"aqua:cli/cli" = "2.107.0"                  # gh: bare registry entry not tracked by Renovate
+"aqua:anthropics/claude-code" = "2.1.358"
+"aqua:cli/cli" = "2.108.0"                  # gh: bare registry entry not tracked by Renovate
 "aqua:ducaale/xh" = "0.26.3"
-"aqua:google-antigravity/antigravity-cli" = "1.5.31"
-"aqua:google/osv-scanner" = "2.7.1"
-"aqua:j178/prek" = "0.6.1"
-"aqua:modem-dev/hunk" = "0.26.0"
-"aqua:pnpm/pnpm" = "12.29.0"                 # npm backend (bun) skips pnpm's postinstall, leaving a shebang-less shim that macOS posix_spawn rejects
+"aqua:google-antigravity/antigravity-cli" = "1.6.5"
+"aqua:google/osv-scanner" = "2.8.1"
+"aqua:j178/prek" = "0.6.2"
+"aqua:modem-dev/hunk" = "0.27.0"
+"aqua:pnpm/pnpm" = "12.31.0"                 # npm backend (bun) skips pnpm's postinstall, leaving a shebang-less shim that macOS posix_spawn rejects
 "aqua:suzuki-shunsuke/ghalint" = "1.6.0"
 "aqua:suzuki-shunsuke/pinact" = "5.0.2"
 "aqua:sxyazi/yazi" = "26.9.1"
-"aqua:zizmorcore/zizmor" = "1.33.1"
+"aqua:zizmorcore/zizmor" = "1.34.0"
 
 # cargo: tools
 "cargo:cargo-clean-all" = "0.6.6"
@@ -48,7 +48,7 @@ zoxide = "0.11.0"
 # github: tools
 # cargo:treemd always builds from source: cargo-binstall rejects the release archive because the
 # binary inside is named treemd-<target>, so fetch the release directly and rename it
-"github:epistates/treemd" = { version = "0.13.0", rename_exe = "treemd" }
+"github:epistates/treemd" = { version = "0.15.0", rename_exe = "treemd" }
 "github:rysk-tanaka/csvr" = "0.3.0"
 # Apple Intelligence backend for auto-commit/suggest-branch; release ships arm64 macOS only,
 # so gate with os to keep `mise install` working on Intel macOS / Linux clones
@@ -57,15 +57,15 @@ zoxide = "0.11.0"
 "github:wakatime/wakatime-cli" = "2.28.5"
 
 # npm: tools
-"npm:aws-cdk" = "2.1150.0"
+"npm:aws-cdk" = "2.1153.0"
 "npm:cc-sdd" = "3.1.0"
 "npm:ccmanager" = "4.4.11"
 "npm:ccusage" = "20.1.7"                     # 18.0.6 has runtime: protocol dep (incompatible with npm/bun global install)
 "npm:@ccusage/codex" = "19.0.0"              # 18.0.6 has runtime: protocol dep (incompatible with npm/bun global install)
-"npm:claude-code-templates" = "1.34.3"
-"npm:@devcontainers/cli" = "0.92.0"
-"npm:@github/copilot" = "1.0.127"
-"npm:markdownlint-cli2" = "0.24.2"
+"npm:claude-code-templates" = "1.35.2"
+"npm:@devcontainers/cli" = "0.93.0"
+"npm:@github/copilot" = "1.0.129"
+"npm:markdownlint-cli2" = "0.25.0"
 "npm:md-mermaid-lint" = "1.0.1"
 "npm:pyright" = "1.1.414"
 
